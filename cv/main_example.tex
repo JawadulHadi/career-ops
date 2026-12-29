@@ -1,0 +1,76 @@
+%% Example CV template (generic)
+%% Compile with: lualatex main_example.tex
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+\renewcommand*{\namefont}{\fontsize{34}{36}\bfseries\upshape}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{namecolor}{color1}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+
+\usepackage[utf8]{inputenc}
+\ifpdftex\usepackage[T1]{fontenc}\fi
+\AtEndPreamble{\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={Your Name - CV},
+    pdfpagemode=UseNone,
+}}
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
+\usepackage{needspace}
+
+% personal data (replace with your own)
+\name{Your}{Name}
+\address{City, Country}{}{}
+\phone[mobile]{+1 000 000 0000}
+\email{you@example.com}
+\extrainfo{\href{https://www.linkedin.com/in/your-handle}{LinkedIn} | \href{https://github.com/your-handle}{GitHub} | \href{https://example.com}{Portfolio}}
+
+\begin{document}
+
+\makecvtitle
+
+\vspace{6pt}
+\small{[2--4 line profile statement. Summarize years of experience, core domain, key technologies, and the value you bring. Keep every claim grounded in your real resume.]}
+
+\section{Core Competencies}
+\vspace{1pt}
+\begin{itemize}
+\item \textbf{Backend Engineering}: [Languages, frameworks, APIs]
+\item \textbf{Data \& Infrastructure}: [Databases, queues, cloud, CI/CD]
+\item \textbf{AI / Automation}: [Relevant tools and systems, if applicable]
+\end{itemize}
+
+\section{Professional Experience}
+\vspace{6pt}
+
+\begin{itemize}
+\item{\cventry{Start -- End}{Job Title}{Company}{Location}{}{
+\vspace{3pt}
+\begin{itemize}
+\item {[Action + what you built + measurable outcome]}
+\item {[Action + scope + technologies + result]}
+\item {[Action + reliability/performance/security impact]}
+\end{itemize}}}
+\end{itemize}
+
+\section{Education}
+\vspace{5pt}
+\begin{itemize}
+\item{\cventry{Years}{Degree}{Institution}{Location}{}{}}
+\end{itemize}
+
+\section{Projects (Optional)}
+\vspace{5pt}
+\begin{itemize}
+\item{\textbf{Project Name}: [One-line description, tech, link]}
+\end{itemize}
+
+\end{document}
+

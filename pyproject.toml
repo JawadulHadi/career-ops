@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "career-ops-cli"
+version = "1.0.0"
+description = "CLI tools for the career-ops job-search workspace template"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "career-ops contributors"}]
+dependencies = ["pypdf>=4.0.0"]
+
+[project.scripts]
+career-ops = "tools.cli:main"
+
+[tool.setuptools]
+packages = ["tools"]

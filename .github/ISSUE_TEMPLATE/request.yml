@@ -1,0 +1,16 @@
+name: Template or portal request
+description: Request a new CV/cover-letter template or job portal skill
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What do you need?
+      description: Describe the template/portal and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context / links
+      description: Relevant job board URL, template reference, or sample.

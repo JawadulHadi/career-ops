@@ -1,0 +1,26 @@
+﻿{
+  "name": "career-ops-cli",
+  "version": "1.0.0",
+  "description": "Bootstrap CLI for the career-ops job-search workspace template",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "career-ops": "./bin/career-ops.mjs"
+  },
+  "files": [
+    "bin/",
+    "tools/*.py",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/<your-org>/career-ops.git"
+  },
+  "scripts": {
+    "test": "python -m pytest -q"
+  }
+}
