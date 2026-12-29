@@ -1,15 +1,15 @@
-# Setup Guide — career-ops
+﻿# Setup Guide â€” career-ops
 
 ## 1. Prerequisites
 
-- **Python 3.10+** — runs tools in `tools/` and tests.
-- **Claude Code** (or a compatible agent runtime) — runs the `/setup`, `/apply`, `/scrape` etc. workflows.
-- **LaTeX** with `lualatex` and `xelatex` — required to compile CV/cover-letter PDFs.
+- **Python 3.10+** â€” runs tools in `tools/` and tests.
+- **Claude Code** (or a compatible agent runtime) â€” runs the `/setup`, `/apply`, `/scrape` etc. workflows.
+- **LaTeX** with `lualatex` and `xelatex` â€” required to compile CV/cover-letter PDFs.
   - Windows: [MiKTeX](https://miktex.org/) (basic install is enough).
   - macOS: [TinyTeX](https://yihui.org/tinytex/) or MacTeX.
   - Linux: TinyTeX or TeX Live.
-- **Bun** (optional) — only needed for job-portal CLIs copied into `.agents/skills/`.
-- **pypdf** (optional) — enables ATS/text-layer verification: `pip install pypdf`.
+- **Bun** (optional) â€” only needed for job-portal CLIs copied into `.agents/skills/`.
+- **pypdf** (optional) â€” enables ATS/text-layer verification: `pip install pypdf`.
 
 ## 2. Fork and clone
 
@@ -42,6 +42,40 @@ python -m pip install pypdf pytest
 python -m pytest -q
 python tools/lint_skills.py
 python tools/security_guards.py
+```
+
+
+#### macOS and Linux: TinyTeX
+
+```bash
+curl -sL "https://yihui.org/tinytex/install-bin-unix.sh" | sh
+TINY_TEX_BIN=""
+for p in "$HOME/Library/TinyTeX/bin" "$HOME/.TinyTeX/bin"; do
+  if [ -d "$p" ]; then
+    TINY_TEX_BIN="$(ls -d "$p"/*/ 2>/dev/null | head -n 1)"
+    [ -n "$TINY_TEX_BIN" ] && TINY_TEX_BIN="${TINY_TEX_BIN%/}" && break
+  fi
+done
+if [ -z "$TINY_TEX_BIN" ]; then
+  echo "TinyTeX bin directory not found" >&2
+  exit 1
+fi
+export PATH="$TINY_TEX_BIN:$PATH"
+RC="$HOME/.bashrc"
+case "$(uname -s)" in
+  Darwin)
+    RC="$HOME/.profile"
+    [ -f "$HOME/.bash_login" ] && RC="$HOME/.bash_login"
+    [ -f "$HOME/.bash_profile" ] && RC="$HOME/.bash_profile"
+    ;;
+esac
+case "${SHELL:-}" in
+  */zsh) RC="$HOME/.zshrc" ;;
+esac
+[ -n "${ZSH_VERSION:-}" ] && RC="$HOME/.zshrc"
+touch "$RC"
+LINE="export PATH=\"$TINY_TEX_BIN:\$PATH\""
+grep -Fq "$TINY_TEX_BIN" "$RC" || printf '\n%s\n' "$LINE" >> "$RC"
 ```
 
 ## 5. LaTeX check
@@ -92,13 +126,16 @@ This keeps your personal data (profile, CVs, applications) out of a public fork.
 ## 9. CI/CD (GitHub)
 
 The repo includes GitHub Actions workflows under `.github/workflows/`:
-- **ci.yml** — runs tests/guards on push and PR.
-- **release.yml** — creates a GitHub release on version tags (`v*`).
-- **pages.yml** — publishes the `docs/` site to GitHub Pages (enable Pages in repo settings, source: GitHub Actions).
+- **ci.yml** â€” runs tests/guards on push and PR.
+- **release.yml** â€” creates a GitHub release on version tags (`v*`).
+- **pages.yml** â€” publishes the `docs/` site to GitHub Pages (enable Pages in repo settings, source: GitHub Actions).
 
 ## 10. Privacy
 
 Before making the repo public, confirm no personal exports/secrets are tracked. See section 8 below and `docs/PRIVACY.md`.
+
+
+
 
 
 

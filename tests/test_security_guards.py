@@ -41,6 +41,8 @@ class GuardRepoFixture(unittest.TestCase):
     invokes it - asserting on real exit codes and messages.
     """
 
+    FORK = "someone/career-ops-fork"
+
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
